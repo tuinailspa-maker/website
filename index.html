@@ -303,4 +303,744 @@
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
             <a href="booking.html" class="btn-hero" style="padding: 12px 28px; font-size: 14px;">Prendre rendez-vous (Dès 8h)</a>
-            <a href="tel
+            <a href="tel:4387777043" class="btn-outline" style="padding: 12px 22px; font-size: 14px;">📞 (438) 777-7043</a>
+          </div>
+        </div>
+        <div class="split-video-wrapper">
+          <iframe src="https://www.youtube.com/embed/TSQE1YEKtqA" title="Tui Nail Spa - Shorts" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="location" class="location-section">
+      <div class="location-grid">
+        <div class="map-wrapper">
+          <iframe src="https://www.google.com/maps?q=100-1570+Rue+Saint-Timoth%C3%A9e,+Montr%C3%A9al,+QC+H2L+3N9&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte Tui Nail Spa Montréal"></iframe>
+        </div>
+        <div class="location-details">
+          <h2>Adresse &amp; Heures d’ouverture</h2>
+          <div class="location-columns">
+            <div class="location-info-text">
+              <div class="business-name">Tui Nail Spa</div>
+              <div>100-1570 Rue Saint-Timothée</div>
+              <div>Montréal, Québec H2L 3N9</div>
+              <div><a href="tel:4387777043">(438) 777-7043</a></div>
+              <div><a href="mailto:tuinailspa@gmail.com">tuinailspa@gmail.com</a></div>
+              <div><a href="https://maps.google.com/?q=100-1570+Rue+Saint-Timoth%C3%A9e,+Montr%C3%A9al,+QC+H2L+3N9" target="_blank" rel="noopener">Obtenir l’itinéraire</a></div>
+            </div>
+            <table class="hours-table">
+              <tr><td>Lundi</td><td>08:00 - 19:00</td></tr>
+              <tr><td>Mardi</td><td>08:00 - 19:00</td></tr>
+              <tr><td>Mercredi</td><td>08:00 - 19:00</td></tr>
+              <tr><td>Jeudi</td><td>08:00 - 20:00</td></tr>
+              <tr><td>Vendredi</td><td>08:00 - 20:00</td></tr>
+              <tr><td>Samedi</td><td>08:00 - 19:00</td></tr>
+              <tr><td>Dimanche</td><td>08:00 - 19:00</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="contact-grid">
+        <div class="contact-text">
+          <h2>Nous contacter</h2>
+          <p>N’hésitez pas à nous écrire pour toute question ou demande particulière.</p>
+        </div>
+        <form class="contact-form" onsubmit="envoyerFormulaireContact(event)">
+          <input type="text" id="nomContact" name="Name" placeholder="Nom complet" required>
+          <input type="email" id="courrielContact" name="Email" placeholder="Adresse courriel" required>
+          <input type="tel" id="telephoneContact" name="Phone" placeholder="Numéro de téléphone" required>
+          <textarea id="messageContact" name="Message" placeholder="Votre message" required></textarea>
+          <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 2px 0 4px;">
+            Ce formulaire est protégé par reCAPTCHA; les règles de confidentialité et les conditions d'utilisation de Google s'appliquent.
+          </p>
+          <button type="submit" id="boutonEnvoyerContact">Envoyer le message</button>
+          <p id="statutContact" style="display:none; font-size: 13.5px; font-weight: 500; margin-top: 6px;"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="instagram-section">
+      <div class="ig-header-row">
+        <div class="ig-title-group">
+          <h2>Découvrez notre Instagram</h2>
+          <a href="https://www.instagram.com/tuinailspa/" target="_blank" rel="noopener" class="ig-handle">@tuinailspa</a>
+        </div>
+        <div class="ig-arrows">
+          <button type="button" onclick="scrollIgFeed(-1)" aria-label="Précédent">‹</button>
+          <button type="button" onclick="scrollIgFeed(1)" aria-label="Suivant">›</button>
+        </div>
+      </div>
+      <div class="ig-track" id="igFeedTrack">
+        <a href="https://www.instagram.com/tuinailspa/" target="_blank" rel="noopener" class="ig-card"><img src="nail1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80';" alt="Tui Nail Spa 1"></a>
+        <a href="https://www.instagram.com/tuinailspa/" target="_blank" rel="noopener" class="ig-card"><img src="nail2.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=600&q=80';" alt="Tui Nail Spa 2"></a>
+        <a href="https://www.instagram.com/tuinailspa/" target="_blank" rel="noopener" class="ig-card"><img src="nail3.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=600&q=80';" alt="Tui Nail Spa 3"></a>
+        <a href="https://www.instagram.com/tuinailspa/" target="_blank" rel="noopener" class="ig-card"><img src="nail4.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=600&q=80';" alt="Tui Nail Spa 4"></a>
+        <a href="https://www.instagram.com/tuinailspa/" target="_blank" rel="noopener" class="ig-card"><img src="nail5.jpg" onerror="this.parentElement.style.display='none';" alt="Tui Nail Spa 5"></a>
+        <a href="https://www.instagram.com/tuinailspa/" target="_blank" rel="noopener" class="ig-card"><img src="nail6.jpg" onerror="this.parentElement.style.display='none';" alt="Tui Nail Spa 6"></a>
+        <a href="https://www.instagram.com/tuinailspa/" target="_blank" rel="noopener" class="ig-card"><img src="nail7.jpg" onerror="this.parentElement.style.display='none';" alt="Tui Nail Spa 7"></a>
+        <a href="https://www.instagram.com/tuinailspa/" target="_blank" rel="noopener" class="ig-card"><img src="nail8.jpg" onerror="this.parentElement.style.display='none';" alt="Tui Nail Spa 8"></a>
+      </div>
+      <div class="ig-cta-wrap">
+        <a href="https://www.instagram.com/tuinailspa/" target="_blank" rel="noopener" class="btn-outline" style="padding: 11px 28px;">Voir tout le fil</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 1. MAINS (ONGLES NATURELS & POSE D'ONGLES) -->
+  <section id="page-mains" class="service-subpage">
+    <div class="subpage-breadcrumb">
+      <button class="back-home-btn" onclick="goHome()">← Retour à l’accueil</button>
+      <div class="subpage-quick-nav">
+        <a href="#mains" class="subpage-pill current" onclick="openServicePage('mains')">Mains</a>
+        <a href="#pieds" class="subpage-pill" onclick="openServicePage('pieds')">Pieds</a>
+        <a href="#epilation" class="subpage-pill" onclick="openServicePage('epilation')">Épilation à la cire</a>
+        <a href="#options-supplements" class="subpage-pill" onclick="openServicePage('options-supplements')">Options et suppléments</a>
+      </div>
+    </div>
+    <div class="subpage-header">
+      <h2>Mains</h2>
+      <p>Ongles naturels et Pose d’ongles • Les prix affichés sont avant taxes.</p>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-banner">
+        <h3>Ongles naturels</h3>
+        <span>Avant taxes</span>
+      </div>
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th>Soin</th>
+            <th>Sans vernis</th>
+            <th>Vernis régulier</th>
+            <th>Shellac</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="service-col">
+              <span class="item-title">Manucure</span>
+            </td>
+            <td class="price-col">20$<span class="price-dur">15 min</span></td>
+            <td class="price-col">25$<span class="price-dur">20 min</span></td>
+            <td class="price-col">35$<span class="price-dur">20 min</span></td>
+          </tr>
+          <tr>
+            <td class="service-col">
+              <span class="item-title">Retouche (Touch-up)</span>
+            </td>
+            <td class="muted-dash">—</td>
+            <td class="price-col">18$<span class="price-dur">15 min</span></td>
+            <td class="price-col">30$<span class="price-dur">20 min</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-banner">
+        <h3>Pose d’ongles</h3>
+        <span>Acrylique, Gel Builder, Gel-X • Avant taxes</span>
+      </div>
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th>Soin</th>
+            <th>Sans vernis</th>
+            <th>Vernis régulier</th>
+            <th>Shellac</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="service-col">
+              <span class="item-title">Pose complète (New set)</span>
+              <span class="item-desc">Longueur M / L : +10$</span>
+            </td>
+            <td class="price-col">40$<span class="price-dur">60 min</span></td>
+            <td class="price-col">50$<span class="price-dur">60 min</span></td>
+            <td class="price-col">55$<span class="price-dur">60 min</span></td>
+          </tr>
+          <tr>
+            <td class="service-col">
+              <span class="item-title">Remplissage (Refill)</span>
+              <span class="item-desc">Si les ongles ont plus de 3 semaines : +3$</span>
+            </td>
+            <td class="price-col">32$<span class="price-dur">50 min</span></td>
+            <td class="price-col">42$<span class="price-dur">50 min</span></td>
+            <td class="price-col">47$<span class="price-dur">50 min</span></td>
+          </tr>
+          <tr>
+            <td class="service-col">
+              <span class="item-title">Gainage (Overlay)</span>
+              <span class="item-desc">Couche protectrice sur ongles naturels — Gel ou acrylique, tarif fixe — Sans rallongement.</span>
+            </td>
+            <td class="price-col">37$<span class="price-dur">45 min</span></td>
+            <td class="price-col">47$<span class="price-dur">45 min</span></td>
+            <td class="price-col">52$<span class="price-dur">45 min</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subpage-cta"><a href="booking.html" class="btn-outline" style="padding: 12px 32px; font-size: 14px;">Prendre rendez-vous</a></div>
+  </section>
+
+  <!-- 2. PIEDS -->
+  <section id="page-pieds" class="service-subpage">
+    <div class="subpage-breadcrumb">
+      <button class="back-home-btn" onclick="goHome()">← Retour à l’accueil</button>
+      <div class="subpage-quick-nav">
+        <a href="#mains" class="subpage-pill" onclick="openServicePage('mains')">Mains</a>
+        <a href="#pieds" class="subpage-pill current" onclick="openServicePage('pieds')">Pieds</a>
+        <a href="#epilation" class="subpage-pill" onclick="openServicePage('epilation')">Épilation à la cire</a>
+        <a href="#options-supplements" class="subpage-pill" onclick="openServicePage('options-supplements')">Options et suppléments</a>
+      </div>
+    </div>
+    <div class="subpage-header">
+      <h2>Pieds</h2>
+      <p>Les prix affichés sont avant taxes.</p>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-banner">
+        <h3>Soins des Pieds</h3>
+        <span>Avant taxes</span>
+      </div>
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th>Soin</th>
+            <th>Sans vernis</th>
+            <th>Vernis régulier</th>
+            <th>Shellac</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="service-col">
+              <span class="item-title">Pédicure</span>
+            </td>
+            <td class="price-col">35$<span class="price-dur">30 min</span></td>
+            <td class="price-col">40$<span class="price-dur">35 min</span></td>
+            <td class="price-col">50$<span class="price-dur">35 min</span></td>
+          </tr>
+          <tr>
+            <td class="service-col">
+              <span class="item-title">Retouche (Touch-up)</span>
+            </td>
+            <td class="muted-dash">—</td>
+            <td class="price-col">22$<span class="price-dur">15 min</span></td>
+            <td class="price-col">32$<span class="price-dur">20 min</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subpage-cta"><a href="booking.html" class="btn-outline" style="padding: 12px 32px; font-size: 14px;">Prendre rendez-vous</a></div>
+  </section>
+
+  <!-- 3. ÉPILATION À LA CIRE -->
+  <section id="page-epilation" class="service-subpage">
+    <div class="subpage-breadcrumb">
+      <button class="back-home-btn" onclick="goHome()">← Retour à l’accueil</button>
+      <div class="subpage-quick-nav">
+        <a href="#mains" class="subpage-pill" onclick="openServicePage('mains')">Mains</a>
+        <a href="#pieds" class="subpage-pill" onclick="openServicePage('pieds')">Pieds</a>
+        <a href="#epilation" class="subpage-pill current" onclick="openServicePage('epilation')">Épilation à la cire</a>
+        <a href="#options-supplements" class="subpage-pill" onclick="openServicePage('options-supplements')">Options et suppléments</a>
+      </div>
+    </div>
+    <div class="subpage-header">
+      <h2>Épilation à la cire</h2>
+      <p>Les prix affichés sont avant taxes.</p>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-banner">
+        <h3>Corps</h3>
+        <span>Avant taxes</span>
+      </div>
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th>Zone</th>
+            <th>Durée</th>
+            <th>Prix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="service-col"><span class="item-title">Aisselles</span></td><td class="duration-col">10 min</td><td class="price-col">15$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Bras — Demi-bras</span></td><td class="duration-col">20 min</td><td class="price-col">25$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Bras — Bras complets</span></td><td class="duration-col">25 min</td><td class="price-col">30$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Dos</span></td><td class="duration-col">30 min</td><td class="price-col">35$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Torse — Demi-torse</span></td><td class="duration-col">15 min</td><td class="price-col">25$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Torse — Torse complet</span></td><td class="duration-col">25 min</td><td class="price-col">40$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Jambes — Demi-jambes</span></td><td class="duration-col">20 min</td><td class="price-col">30$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Jambes — Demi-jambes (temps supplémentaire)</span></td><td class="duration-col">25 min</td><td class="price-col">35$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Jambes — Jambes complètes</span></td><td class="duration-col">30 min</td><td class="price-col">40$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Jambes — Jambes complètes (temps supplémentaire)</span></td><td class="duration-col">35 min</td><td class="price-col">45$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Cou</span></td><td class="duration-col">15 min</td><td class="price-col">15$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-banner">
+        <h3>Visage</h3>
+        <span>Avant taxes</span>
+      </div>
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th>Zone</th>
+            <th>Durée</th>
+            <th>Prix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="service-col"><span class="item-title">Menton</span></td><td class="duration-col">10 min</td><td class="price-col">15$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Lèvre supérieure</span></td><td class="duration-col">5 min</td><td class="price-col">10$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Sourcils</span></td><td class="duration-col">10 min</td><td class="price-col">12$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-banner">
+        <h3>Zones intimes</h3>
+        <span>Avant taxes</span>
+      </div>
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th>Zone</th>
+            <th>Durée</th>
+            <th>Prix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="service-col"><span class="item-title">Bikini — Ligne de bikini</span></td><td class="duration-col">15 min</td><td class="price-col">20$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Bikini — Bikini complet</span></td><td class="duration-col">25 min</td><td class="price-col">30$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Brésilien — Temps régulier</span></td><td class="duration-col">30 min</td><td class="price-col">40$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Brésilien — Temps supplémentaire</span></td><td class="duration-col">35 min</td><td class="price-col">45$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subpage-cta"><a href="booking.html" class="btn-outline" style="padding: 12px 32px; font-size: 14px;">Prendre rendez-vous</a></div>
+  </section>
+
+  <!-- 4. OPTIONS ET SUPPLÉMENTS -->
+  <section id="page-options-supplements" class="service-subpage">
+    <div class="subpage-breadcrumb">
+      <button class="back-home-btn" onclick="goHome()">← Retour à l’accueil</button>
+      <div class="subpage-quick-nav">
+        <a href="#mains" class="subpage-pill" onclick="openServicePage('mains')">Mains</a>
+        <a href="#pieds" class="subpage-pill" onclick="openServicePage('pieds')">Pieds</a>
+        <a href="#epilation" class="subpage-pill" onclick="openServicePage('epilation')">Épilation à la cire</a>
+        <a href="#options-supplements" class="subpage-pill current" onclick="openServicePage('options-supplements')">Options et suppléments</a>
+      </div>
+    </div>
+    <div class="subpage-header">
+      <h2>Options et suppléments</h2>
+      <p>Ajouts et options variables • Les prix affichés sont avant taxes.</p>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-banner">
+        <h3>Retrait</h3>
+        <span>Avant taxes</span>
+      </div>
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Durée</th>
+            <th>Prix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="service-col"><span class="item-title">Aucun</span></td><td class="muted-dash">—</td><td class="price-col">0$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Retrait Shellac</span></td><td class="duration-col">15 min</td><td class="price-col">15$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Retrait pose d’ongles</span></td><td class="duration-col">30 min</td><td class="price-col">20$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-banner">
+        <h3>Réparation</h3>
+        <span>Avant taxes</span>
+      </div>
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Durée</th>
+            <th>Prix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="service-col"><span class="item-title">1 à 2 ongles</span></td><td class="duration-col">15 min</td><td class="price-col">10$</td></tr>
+          <tr><td class="service-col"><span class="item-title">5 ongles et plus</span></td><td class="duration-col">25 min</td><td class="price-col">15$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-banner">
+        <h3>Coupe d’ongles</h3>
+        <span>Avant taxes</span>
+      </div>
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Durée</th>
+            <th>Prix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="service-col"><span class="item-title">Option 1</span></td><td class="duration-col">10 min</td><td class="price-col">15$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Option 2</span></td><td class="duration-col">10 min</td><td class="price-col">20$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-banner">
+        <h3>Soins</h3>
+        <span>Avant taxes</span>
+      </div>
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th>Soin</th>
+            <th>Durée</th>
+            <th>Prix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="service-col"><span class="item-title">Paraffine — Pieds</span></td><td class="duration-col">10 min</td><td class="price-col">15$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Paraffine — Mains</span></td><td class="duration-col">10 min</td><td class="price-col">12$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Collagène</span></td><td class="duration-col">10 min</td><td class="price-col">10$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Soin callosités talons (extra)</span></td><td class="duration-col">15 min</td><td class="price-col">20$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-banner">
+        <h3>Nail Art et ajouts</h3>
+        <span>Avant taxes</span>
+      </div>
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Durée</th>
+            <th>Prix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="service-col"><span class="item-title">Nail art simple</span><span class="item-desc">French, lignes fines, points.</span></td><td class="duration-col">15 min</td><td class="price-col">10$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Chrome / Œil de chat (Cat eye)</span></td><td class="duration-col">15 min</td><td class="price-col">15$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Peinture à la main / Charmes 3D / Sur mesure</span></td><td class="duration-col">45 min</td><td class="price-col">25$+</td></tr>
+          <tr><td class="service-col"><span class="item-title">Nettoyage des cuticules</span></td><td class="duration-col">5 min</td><td class="price-col">10$</td></tr>
+          <tr><td class="service-col"><span class="item-title">Gel calcium extra fort</span></td><td class="duration-col">5 min</td><td class="price-col">+5$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subpage-cta"><a href="booking.html" class="btn-outline" style="padding: 12px 32px; font-size: 14px;">Prendre rendez-vous</a></div>
+  </section>
+
+  <!-- POLITIQUES -->
+  <section id="page-politiques" class="service-subpage">
+    <div class="subpage-breadcrumb">
+      <button class="back-home-btn" onclick="goHome()">← Retour à l’accueil</button>
+      <div class="subpage-quick-nav">
+        <a href="#politiques" class="subpage-pill current" onclick="openServicePage('politiques')">Politiques du salon</a>
+        <a href="#carrieres" class="subpage-pill" onclick="openServicePage('carrieres')">Carrières / Recrutement</a>
+      </div>
+    </div>
+    <div class="subpage-header"><h2>Politiques du salon</h2><p>Afin d’assurer une expérience relaxante et ponctuelle à chaque client(e), merci de consulter nos politiques.</p></div>
+    <div class="policy-grid">
+      <div class="policy-card">
+        <div class="policy-title-bar"><span class="policy-num">01</span><h3>ANNULATIONS &amp; ABSENCES</h3></div>
+        <div class="policy-body"><ul>
+          <li><strong>Report / Annulation :</strong> Sans frais jusqu’à <strong>24 heures</strong> avant votre rendez-vous.</li>
+          <li><strong>Annulation tardive (&lt; 24h) :</strong> <strong>40%</strong> des services réservés.</li>
+          <li><strong>Absence (No-Show) :</strong> <strong>100%</strong> des services réservés facturés avant toute nouvelle réservation.</li>
+          <li><strong>Carte de crédit :</strong> Requise au dossier lors de la réservation en ligne.</li>
+        </ul></div>
+      </div>
+      <div class="policy-card">
+        <div class="policy-title-bar"><span class="policy-num">02</span><h3>RETARDS &amp; PONCTUALITÉ</h3></div>
+        <div class="policy-body"><ul>
+          <li><strong>Préavis :</strong> Contactez-nous par téléphone (<strong>438-777-7043</strong>).</li>
+          <li><strong>Délai de grâce de 15 minutes :</strong> Au-delà de 15 minutes, le rendez-vous est considéré comme une absence.</li>
+          <li><strong>Ajustement du soin :</strong> Votre soin pourrait être écourté afin de respecter l’horaire du client suivant.</li>
+        </ul></div>
+      </div>
+      <div class="policy-card">
+        <div class="policy-title-bar"><span class="policy-num">03</span><h3>CONFORT &amp; ACCOMPAGNATEURS</h3></div>
+        <div class="policy-body"><ul>
+          <li><strong>Venir seul(e) :</strong> Pour préserver une ambiance calme, merci d’éviter de venir accompagné(e).</li>
+          <li><strong>Fiche client :</strong> Coordonnées complètes requises pour le suivi.</li>
+        </ul></div>
+      </div>
+      <div class="policy-card">
+        <div class="policy-title-bar"><span class="policy-num">04</span><h3>TARIFS &amp; PROMOTIONS</h3></div>
+        <div class="policy-body"><ul>
+          <li><strong>Révision des prix :</strong> Sujets à changement sans préavis.</li>
+          <li><strong>Offres spéciales :</strong> Non jumelables entre elles.</li>
+        </ul></div>
+      </div>
+      <div class="policy-card policy-card-full">
+        <div class="policy-title-bar"><span class="policy-num">05</span><h3>GARANTIE DE SERVICE &amp; RETOURS</h3></div>
+        <div class="policy-body"><ul>
+          <li><strong>Services (Garantie 7 jours) :</strong> Aucun remboursement monétaire. En cas de souci dans les <strong>7 jours</strong>, une retouche gratuite est offerte.</li>
+          <li><strong>Produits :</strong> Vente finale, sauf en cas de produit défectueux à l’achat.</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARRIÈRES -->
+  <section id="page-carrieres" class="service-subpage">
+    <div class="subpage-breadcrumb">
+      <button class="back-home-btn" onclick="goHome()">← Retour à l’accueil</button>
+      <div class="subpage-quick-nav">
+        <a href="#politiques" class="subpage-pill" onclick="openServicePage('politiques')">Politiques du salon</a>
+        <a href="#carrieres" class="subpage-pill current" onclick="openServicePage('carrieres')">Carrières / Recrutement</a>
+      </div>
+    </div>
+    <div class="subpage-header"><h2>Carrières chez Tui</h2><p>Rejoignez une équipe passionnée et bienveillante au cœur de Montréal.</p></div>
+    <div class="policy-grid">
+      <div class="policy-card">
+        <div class="policy-title-bar"><span class="policy-num">01</span><h3>POSTES DISPONIBLES</h3></div>
+        <div class="policy-body"><ul>
+          <li><strong>Technicien(ne) en pose d’ongles :</strong> Maîtrise Shellac, gel UV, Gel-X, BIAB.</li>
+          <li><strong>Spécialiste Manucure &amp; Pédicure :</strong> Soins esthétiques complets.</li>
+        </ul></div>
+      </div>
+      <div class="policy-card">
+        <div class="policy-title-bar"><span class="policy-num">02</span><h3>POURQUOI CHOISIR TUI ?</h3></div>
+        <div class="policy-body"><ul>
+          <li><strong>Rémunération compétitive :</strong> Salaire attractif + commissions + 100% pourboires.</li>
+          <li><strong>Clientèle fidèle :</strong> Salon situé au 1570 Rue Saint-Timothée.</li>
+        </ul></div>
+      </div>
+      <div class="career-cta-box policy-card-full">
+        <h3>Prêt(e) à faire partie de l’aventure Tui ?</h3>
+        <p>Postulez directement en ligne ou envoyez-nous votre dossier par courriel.</p>
+        <div class="career-btn-group">
+          <a href="https://staffedup.com/tuinailspa/?src=social" target="_blank" rel="noopener" class="career-btn-gold">Postuler en ligne (StaffedUp)</a>
+          <a href="mailto:tuinailspa@gmail.com?subject=Candidature%20-%20Technicienne%20en%20pose%20d'ongles" class="career-btn-outline-light">Envoyer mon CV par courriel</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-top">
+        <a href="#" class="footer-logo" onclick="goHome()"><img src="whitelogo.png" alt="Tui - La beauté des ongles"></a>
+      </div>
+      <div class="footer-bottom">
+        <div class="payment-badges">
+          <span style="background:#fff; border-radius:4px; width:38px; height:24px; display:inline-flex; align-items:center; justify-content:center;" title="Square"><svg viewBox="0 0 24 24" width="15" height="15"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="#111" stroke-width="2.5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1" fill="#111"/></svg></span>
+          <span style="background:#fff; border-radius:4px; width:38px; height:24px; display:inline-flex; align-items:center; justify-content:center; font-family:-apple-system,sans-serif; font-weight:700; font-size:10px; color:#000;">Pay</span>
+          <span style="background:#fff; border-radius:4px; width:38px; height:24px; display:inline-flex; align-items:center; justify-content:center; font-family:Arial,sans-serif; font-weight:700; font-size:10px;"><span style="color:#4285F4">G</span><span style="color:#5f6368; margin-left:1px;">Pay</span></span>
+          <span style="background:#fff; border-radius:4px; width:38px; height:24px; display:inline-flex; align-items:center; justify-content:center; font-family:Arial,sans-serif; font-weight:900; font-style:italic; font-size:10px; color:#1a1f71;">VISA</span>
+          <span style="background:#fff; border-radius:4px; width:38px; height:24px; display:inline-flex; align-items:center; justify-content:center;"><svg viewBox="0 0 28 18" width="22" height="14"><circle cx="10.5" cy="9" r="6.5" fill="#eb001b"/><circle cx="17.5" cy="9" r="6.5" fill="#f79e1b" fill-opacity="0.88"/></svg></span>
+          <span style="background:#006fcf; border-radius:4px; width:38px; height:24px; display:inline-flex; align-items:center; justify-content:center; font-family:Arial,sans-serif; font-weight:800; font-size:8px; color:#fff;">AMEX</span>
+          <span style="background:#fff; border-radius:4px; width:38px; height:24px; display:inline-flex; align-items:center; justify-content:center; font-family:Arial,sans-serif; font-weight:800; font-size:7.5px; color:#222;">DISC<span style="color:#ff6000">O</span>VER</span>
+          <span style="background:#ffb81c; border-radius:4px; width:38px; height:24px; display:inline-flex; align-items:center; justify-content:center; font-family:Arial,sans-serif; font-weight:800; font-size:8px; color:#111; font-style:italic;">Interac</span>
+        </div>
+        <div class="footer-right">
+          <div class="social-circles">
+            <a href="mailto:tuinailspa@gmail.com" class="social-circle mail" aria-label="Email"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="social-circle fb" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+            <a href="https://www.instagram.com/tuinailspa/" target="_blank" rel="noopener" class="social-circle ig" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          </div>
+          <div class="footer-tagline">Ambiance chaleureuse et relaxante</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- POP-UP 1 & 2 -->
+  <div id="tuiPopup1" class="tui-popup-overlay" onclick="if(event.target === this) fermerPopup1()">
+    <div class="tui-popup-box">
+      <button class="tui-popup-close" onclick="fermerPopup1()" aria-label="Fermer">✕</button>
+      <span class="tui-popup-badge">✨ Horaire des Fêtes ✨</span>
+      <h3>Avis de fermeture pour les Fêtes</h3>
+      <p>
+        Veuillez noter que notre salon sera fermé le <strong>25 décembre</strong> (Noël) et le <strong>1er janvier</strong> (Jour de l’An).<br>
+        Ouvert aux heures habituelles tous les autres jours. Réservez à l’avance !
+      </p>
+      <div class="tui-popup-actions">
+        <a href="booking.html" class="tui-popup-btn-primary" onclick="fermerPopup1();">Prendre rendez-vous</a>
+        <button type="button" class="tui-popup-btn-secondary" onclick="fermerPopup1()">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tuiPopup2" class="tui-popup-overlay" onclick="if(event.target === this) fermerPopup2()">
+    <div class="tui-popup-box">
+      <button class="tui-popup-close" onclick="fermerPopup2()" aria-label="Fermer">✕</button>
+      <span class="tui-popup-badge">★ Offres Spéciales des Fêtes ★</span>
+      <h3>Nos Privilèges du Moment</h3>
+      <p style="text-align: left; max-width: 480px; margin: 0 auto 24px;">
+        • <strong>5$ de rabais</strong> sur tous nos forfaits <strong>Combos Mani-Pédi Shellac</strong>.<br><br>
+        • <strong>Traitement à la Paraffine GRATUIT</strong> (mains ou pieds) à l’achat d’une <strong>Carte-Cadeau de 100$ CAD</strong> ou plus.
+      </p>
+      <div class="tui-popup-actions">
+        <a href="#mains" class="tui-popup-btn-primary" onclick="fermerPopup2(); openServicePage('mains');">Voir nos services</a>
+        <button type="button" class="tui-popup-btn-secondary" onclick="fermerPopup2()">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const validPages = ['mains','pieds','epilation','options-supplements','politiques','carrieres'];
+    const legacySlugMap = {
+      'offres-speciales': 'mains',
+      'manucure': 'mains',
+      'nail-enhancement': 'mains',
+      'combos': 'mains',
+      'pedicure': 'pieds',
+      'add-on-services': 'options-supplements'
+    };
+
+    function openServicePage(slug) {
+      const resolvedSlug = legacySlugMap[slug] || slug;
+      const homeView = document.getElementById('home-view');
+      if (homeView) homeView.style.display = 'none';
+      document.querySelectorAll('.service-subpage').forEach(sec => sec.classList.remove('active-page'));
+      const targetPage = document.getElementById('page-' + resolvedSlug);
+      if (targetPage) {
+        targetPage.classList.add('active-page');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function goHome() {
+      document.querySelectorAll('.service-subpage').forEach(sec => sec.classList.remove('active-page'));
+      const homeView = document.getElementById('home-view');
+      if (homeView) homeView.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHomeSection(sectionId) {
+      document.querySelectorAll('.service-subpage').forEach(sec => sec.classList.remove('active-page'));
+      const homeView = document.getElementById('home-view');
+      if (homeView) homeView.style.display = 'block';
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 40);
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileDrawer');
+      if (drawer) drawer.classList.toggle('open');
+    }
+
+    function scrollIgFeed(direction) {
+      const track = document.getElementById('igFeedTrack');
+      if (track) track.scrollBy({ left: direction * (track.clientWidth * 0.75), behavior: 'smooth' });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      const resolvedHash = legacySlugMap[hash] || hash;
+      if (validPages.includes(resolvedHash)) openServicePage(resolvedHash);
+    });
+
+    async function envoyerFormulaireContact(evenement) {
+      evenement.preventDefault();
+      const bouton = document.getElementById('boutonEnvoyerContact');
+      const statut = document.getElementById('statutContact');
+      const nom = document.getElementById('nomContact').value.trim();
+      const courriel = document.getElementById('courrielContact').value.trim();
+      const telephone = document.getElementById('telephoneContact').value.trim();
+      const message = document.getElementById('messageContact').value.trim();
+
+      bouton.disabled = true;
+      bouton.textContent = 'Envoi en cours...';
+      statut.style.display = 'none';
+
+      try {
+        const reponse = await fetch('https://formsubmit.co/ajax/tuinailspa@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ _subject: 'Nouveau message - Tui Nail Spa (' + nom + ')', Name: nom, Email: courriel, Phone: telephone, Message: message })
+        });
+        if (reponse.ok) {
+          statut.style.color = '#4ade80';
+          statut.textContent = 'Merci ! Votre message a bien été envoyé.';
+          statut.style.display = 'block';
+          evenement.target.reset();
+        } else { throw new Error('Error'); }
+      } catch (erreur) {
+        statut.style.color = '#f87171';
+        statut.textContent = "Une erreur est survenue. Veuillez nous appeler au (438) 777-7043.";
+        statut.style.display = 'block';
+      } finally {
+        bouton.disabled = false;
+        bouton.textContent = 'Envoyer le message';
+      }
+    }
+
+    function switchLang(targetFile) {
+      window.location.href = targetFile + (window.location.hash || '');
+    }
+
+    const BAT_POPUP_LE = true;
+    const BAT_POPUP_PROMO = false;
+    let timerShow = null, timerHide = null;
+
+    function lancerTuiPopup() {
+      if (sessionStorage.getItem('tui_popups_done')) return;
+      if (BAT_POPUP_LE) {
+        timerShow = setTimeout(() => {
+          const p1 = document.getElementById('tuiPopup1');
+          if (p1) { p1.classList.add('show'); timerHide = setTimeout(fermerPopup1, 7000); }
+        }, 1500);
+      } else if (BAT_POPUP_PROMO) {
+        timerShow = setTimeout(ouvrirPopup2, 1500);
+      }
+    }
+
+    function fermerPopup1() {
+      clearTimeout(timerShow); clearTimeout(timerHide);
+      const p1 = document.getElementById('tuiPopup1');
+      if (p1) p1.classList.remove('show');
+      if (BAT_POPUP_PROMO) { timerShow = setTimeout(ouvrirPopup2, 3000); }
+      else { sessionStorage.setItem('tui_popups_done', '1'); }
+    }
+
+    function ouvrirPopup2() {
+      const p2 = document.getElementById('tuiPopup2');
+      if (p2) { p2.classList.add('show'); timerHide = setTimeout(fermerPopup2, 8000); }
+    }
+
+    function fermerPopup2() {
+      clearTimeout(timerShow); clearTimeout(timerHide);
+      const p2 = document.getElementById('tuiPopup2');
+      if (p2) p2.classList.remove('show');
+      sessionStorage.setItem('tui_popups_done', '1');
+    }
+
+    window.addEventListener('DOMContentLoaded', lancerTuiPopup);
+  </script>
+</body>
+</html>
