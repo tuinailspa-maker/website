@@ -51,18 +51,15 @@ module.exports = async (req, res) => {
   const webhookUrl = (process.env.SPIN_WEBHOOK_URL || '').trim();
   const SQUARE_BOOKING_URL = 'https://book.tuinailspa.ca';
 
-  // =========================================================================
-  // 1. XỬ LÝ KHI THỢ BẤM NÚT "STAFF: TAP TO REDEEM" TRONG EMAIL (GET)
-  // =========================================================================
   if (req.method === 'GET') {
-    const { action, email = '', phone = '', name = '', prize = '', code = '', confirm = '' } = req.query || {};
+    const { action, email = '', phone = '', name = '', prize = '', code = '', confirm = '', mode = 'instore' } = req.query || {};
 
     if (action !== 'redeem') {
-      return res.status(200).send('Tui Nail Spa Reward API is running.');
+      return res.status(200).send('Tui Nail Spa Reward API (In-Store & Online) is running.');
     }
 
     if (confirm !== 'yes') {
-      const confirmUrl = `/api/spin-reward?action=redeem&confirm=yes&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&name=${encodeURIComponent(name)}&prize=${encodeURIComponent(prize)}&code=${encodeURIComponent(code)}`;
+      const confirmUrl = `/api/spin-reward?action=redeem&confirm=yes&mode=${encodeURIComponent(mode)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&name=${encodeURIComponent(name)}&prize=${encodeURIComponent(prize)}&code=${encodeURIComponent(code)}`;
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       return res.status(200).send(`
         <!DOCTYPE html>
@@ -82,11 +79,12 @@ module.exports = async (req, res) => {
         </head>
         <body>
           <div class="card">
-            <div class="badge">🔒 Tui Nail Spa Staff Only</div>
-            <h1>Redeem Client Voucher?</h1>
+            <div class="badge">🔒 Tui Nail Spa Staff Only (${escapeHtml(mode === 'online' ? 'Online Voucher' : 'In-Store')})</div>
+            <h1>Redeem Client Gift?</h1>
             <div class="info">
-              Client: <strong>${escapeHtml(name || email)}</strong><br/>
-              Phone: <strong>${escapeHtml(phone)}</strong><br/>
+              Client: <strong>${escapeHtml(name || phone || email)}</strong><br/>
+              Phone: <strong>${escapeHtml(phone || '-')}</strong><br/>
+              Email: <strong>${escapeHtml(email || '-')}</strong><br/>
               Gift: <strong style="color:#881337;">${escapeHtml(prize || 'Mystery Gift')}</strong><br/>
               Code: <strong>${escapeHtml(code)}</strong>
             </div>
@@ -122,9 +120,6 @@ module.exports = async (req, res) => {
     }
   }
 
-  // =========================================================================
-  // 2. XỬ LÝ KHI KHÁCH CHƠI GAME & NHẬN VOUCHER QUA EMAIL (POST)
-  // =========================================================================
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
@@ -134,44 +129,94 @@ module.exports = async (req, res) => {
     if (typeof body === 'string') {
       body = JSON.parse(body);
     }
-    const { name, email, phone, lang = 'fr', caslConsent, timestamp } = body || {};
 
-    if (!name || !email || !phone) {
-      return res.status(400).json({ error: 'Please fill in all required fields.' });
+    const {
+      mode = 'instore',
+      name = '',
+      email = '',
+      phone = '',
+      lang = 'fr',
+      caslConsent,
+      timestamp,
+    } = body || {};
+
+    const cleanName = String(name).trim();
+    const cleanEmail = String(email).trim();
+    const cleanPhone = String(phone).trim();
+    const isOnline = mode === 'online';
+
+    if (!cleanName || !cleanPhone || (isOnline && !cleanEmail)) {
+      return res.status(400).json({
+        error: isOnline
+          ? 'Please fill in your name, phone number, and email.'
+          : 'Please fill in your name and phone number.',
+      });
     }
 
-    // Quay thưởng trực tiếp trên server để bảo mật và đồng bộ 1 nguồn duy nhất
     const { prize, code } = drawPrize(lang);
+    const issuedAt = timestamp || new Date().toISOString();
 
-    // 2A. Kiểm tra trùng lặp & lưu dữ liệu sang Google Sheets
     if (webhookUrl) {
       const sheetRes = await fetch(webhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          salon: 'Tui Nail Spa',
-          name,
-          email,
-          phone,
+          salon: isOnline ? 'Tui Nail Spa (Online)' : 'Tui Nail Spa (In-Store)',
+          mode: isOnline ? 'online' : 'instore',
+          name: cleanName,
+          email: cleanEmail,
+          phone: cleanPhone,
           prize,
           code,
           caslConsent: caslConsent ? 'Yes' : 'No',
-          timestamp,
+          timestamp: issuedAt,
         }),
       });
 
       const sheetData = await sheetRes.json().catch(() => ({}));
       if (sheetData.status === 'duplicate') {
         return res.status(409).json({
-          error: sheetData.error || 'This email or phone number has already claimed a gift.',
+          error: sheetData.error || 'This phone number or email has already claimed a gift.',
         });
       }
     }
 
-    const staffRedeemUrl = `https://www.tuinailspa.ca/api/spin-reward?action=redeem&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&name=${encodeURIComponent(name)}&prize=${encodeURIComponent(prize)}&code=${encodeURIComponent(code)}`;
+    const staffRedeemUrl = `https://www.tuinailspa.ca/api/spin-reward?action=redeem&mode=${encodeURIComponent(mode)}&email=${encodeURIComponent(cleanEmail)}&phone=${encodeURIComponent(cleanPhone)}&name=${encodeURIComponent(cleanName)}&prize=${encodeURIComponent(prize)}&code=${encodeURIComponent(code)}`;
 
-    // 2B. Gửi Email Voucher qua Resend
-    if (process.env.RESEND_API_KEY) {
+    if (cleanEmail && process.env.RESEND_API_KEY) {
+      const subtitleText = isOnline
+        ? 'Holiday Mystery Bag Reward Voucher'
+        : 'In-Store Holiday Spin Reward';
+
+      const introText = isOnline
+        ? 'Congratulations! Your complimentary gift is locked in and ready to redeem during your <strong>December 2026</strong> visit at Tui Nail Spa:'
+        : 'Thank you for visiting Tui Nail Spa! Here is a copy of the complimentary gift you just won at the salon:';
+
+      const bookingBlock = isOnline
+        ? `
+          <p style="margin: 0 0 12px; font-size: 12px; font-weight: bold; color: #881337;">🗓️ Valid to redeem: Dec 1 – Dec 31, 2026</p>
+          <div style="margin: 24px 0;">
+            <a href="${SQUARE_BOOKING_URL}" target="_blank" style="display: inline-block; background-color: #111827; color: #ffffff; font-weight: bold; font-size: 14px; text-decoration: none; padding: 14px 28px; border-radius: 10px;">
+              Book Your December Appointment →
+            </a>
+          </div>
+        `
+        : '';
+
+      const howToRedeemBlock = isOnline
+        ? `
+          <strong>How to redeem at the salon:</strong><br/>
+          • Book your appointment online via Square Appointments.<br/>
+          • Show this email at check-in (Issued to <strong>${escapeHtml(cleanName)}</strong> • ${escapeHtml(cleanPhone)}).<br/>
+          • Claimed on: ${escapeHtml(issuedAt)} • <strong>Redemption Period: Dec 1 – Dec 31, 2026</strong> (Limit 1 gift per client; cannot be combined with other promos).
+        `
+        : `
+          <strong>How to redeem in-store:</strong><br/>
+          • Show this screen or email directly to your nail technician or front desk.<br/>
+          • Issued to: <strong>${escapeHtml(cleanName)}</strong> • ${escapeHtml(cleanPhone)}.<br/>
+          • Claimed on: ${escapeHtml(issuedAt)} • Limit 1 gift per client; cannot be combined with other promos.
+        `;
+
       const emailRes = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -180,37 +225,29 @@ module.exports = async (req, res) => {
         },
         body: JSON.stringify({
           from: 'Tui Nail Spa <rewards@tuinailspa.ca>',
-          to: [email],
+          to: [cleanEmail],
           subject: `🎁 Your Tui Nail Spa Holiday Gift: ${prize} (Code: ${code})`,
           html: `
             <div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 520px; margin: 0 auto; border: 1px solid #f3e8ee; border-radius: 16px; overflow: hidden; background-color: #ffffff;">
               <div style="background-color: #881337; padding: 24px; text-align: center; color: #ffffff;">
                 <h1 style="margin: 0; font-size: 22px; letter-spacing: 0.5px;">TUI NAIL SPA</h1>
-                <p style="margin: 6px 0 0; font-size: 13px; color: #fecdd3;">Holiday Mystery Bag Reward Voucher</p>
+                <p style="margin: 6px 0 0; font-size: 13px; color: #fecdd3;">${escapeHtml(subtitleText)}</p>
               </div>
               <div style="padding: 28px 24px; text-align: center; color: #1f2937;">
-                <p style="font-size: 15px; margin-top: 0;">Hi <strong>${escapeHtml(name)}</strong>,</p>
+                <p style="font-size: 15px; margin-top: 0;">Hi <strong>${escapeHtml(cleanName)}</strong>,</p>
                 <p style="font-size: 14px; color: #4b5563; line-height: 1.5;">
-                  Congratulations! Your complimentary gift is locked in and ready to redeem during your <strong>December 2026</strong> visit at Tui Nail Spa:
+                  ${introText}
                 </p>
                 <div style="background-color: #fff1f2; border: 2px dashed #be123c; border-radius: 12px; padding: 20px; margin: 22px 0;">
                   <p style="margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #9f1239; font-weight: bold;">Your Reward</p>
                   <h2 style="margin: 0 0 10px; font-size: 22px; color: #111827;">${escapeHtml(prize)}</h2>
-                  <p style="margin: 0 0 12px; font-size: 12px; font-weight: bold; color: #881337;">🗓️ Valid to redeem: Dec 1 – Dec 31, 2026</p>
                   <div style="display: inline-block; background-color: #ffffff; padding: 8px 18px; border-radius: 8px; border: 1px solid #fda4af;">
                     <span style="font-family: monospace; font-size: 18px; font-weight: bold; color: #881337; letter-spacing: 1.5px;">${escapeHtml(code)}</span>
                   </div>
                 </div>
-                <div style="margin: 24px 0;">
-                  <a href="${SQUARE_BOOKING_URL}" target="_blank" style="display: inline-block; background-color: #111827; color: #ffffff; font-weight: bold; font-size: 14px; text-decoration: none; padding: 14px 28px; border-radius: 10px;">
-                    Book Your December Appointment →
-                  </a>
-                </div>
+                ${bookingBlock}
                 <div style="text-align: left; background-color: #f9fafb; padding: 14px 16px; border-radius: 10px; font-size: 12px; color: #4b5563; line-height: 1.6;">
-                  <strong>How to redeem at the salon:</strong><br/>
-                  - Book your appointment online via Square Appointments.<br/>
-                  - Show this email at check-in (Issued to <strong>${escapeHtml(name)}</strong> • ${escapeHtml(phone)}).<br/>
-                  - Claimed on: ${escapeHtml(timestamp)} • <strong>Redemption Period: Dec 1 – Dec 31, 2026</strong> (Limit 1 gift per client; cannot be combined with other promos).
+                  ${howToRedeemBlock}
                 </div>
                 <div style="margin-top: 22px; padding-top: 16px; border-top: 1px dashed #e5e7eb;">
                   <p style="margin: 0 0 8px; font-size: 11px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px;">For Tui Nail Spa Staff Only (Do not tap before visit)</p>
@@ -233,8 +270,13 @@ module.exports = async (req, res) => {
       }
     }
 
-    // Trả về prize và code để file HTML hiển thị đúng món quà vừa trúng
-    return res.status(200).json({ success: true, prize, code });
+    return res.status(200).json({
+      success: true,
+      mode: isOnline ? 'online' : 'instore',
+      prize,
+      code,
+      staffRedeemUrl,
+    });
   } catch (error) {
     return res.status(500).json({ error: error.message || 'Server error' });
   }
