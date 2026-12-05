@@ -265,7 +265,7 @@
       <button type="button" class="next-guest-btn" id="btnNextGuest" style="display:none;" onclick="resetForNextGuest()">
         ↺ Khách tiếp theo / Next Guest
       </button>
-      <div class="footer-link">
+      <div class="footer-link" id="footerLink">
         <a href="https://www.tuinailspa.ca" id="backHomeLink">← Retour à l'accueil</a>
       </div>
     </div>
@@ -377,6 +377,11 @@
       document.getElementById('resStep2').textContent = t.resStep2;
       document.getElementById('btnBookNow').textContent = t.btnBook;
       document.getElementById('backHomeLink').textContent = t.backHome;
+
+      const footerLink = document.getElementById('footerLink');
+      if (footerLink) {
+        footerLink.style.display = isInStore ? 'none' : 'block';
+      }
 
       if (lastChosenPrize) {
         const displayName = getPrizeLabel(lastChosenPrize);
