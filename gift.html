@@ -178,6 +178,18 @@
       transform: translateY(-2px);
       opacity: 0.95;
     }
+    .next-guest-btn {
+      width: 100%;
+      background: #272012;
+      color: #f7e08a;
+      border: 1px solid #d4af37;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
     .error-msg { background: #7f1d1d; color: #fecaca; padding: 10px; border-radius: 8px; font-size: 12px; margin-bottom: 12px; display: none; }
     .loading { display: none; font-size: 13px; color: #f7e08a; margin-top: 10px; font-weight: 600; }
     .footer-link { margin-top: 16px; font-size: 12px; color: #9ca3af; }
@@ -202,6 +214,8 @@
 
     <div id="selection-screen">
       <div class="bags-grid" id="bagsGrid"></div>
+      <div class="loading" id="instoreLoadingText">Traitement de votre cadeau en cours... Veuillez patienter.</div>
+      <div class="error-msg" id="instoreErrorMsg" style="margin-top: 12px;"></div>
     </div>
 
     <div id="form-screen" class="form-container">
@@ -240,12 +254,17 @@
         <p style="font-size:12px; color:#d1d5db;" id="resSub">Présentez ce code ou l'e-mail de confirmation lors de votre visite :</p>
         <div class="code-tag" id="wonCodeTag"></div>
       </div>
-      <p style="font-size:13px; color:#f7e08a; font-weight:600; line-height:1.5; margin-bottom: 12px;" id="resStep2">
-        Étape 2 : Cliquez ci-dessous pour réserver votre rendez-vous et valider votre code !
-      </p>
-      <a href="https://book.tuinailspa.ca" class="book-now-btn" id="btnBookNow">
-        Continuer vers la réservation →
-      </a>
+      <div id="onlineBookingBlock">
+        <p style="font-size:13px; color:#f7e08a; font-weight:600; line-height:1.5; margin-bottom: 12px;" id="resStep2">
+          Étape 2 : Cliquez ci-dessous pour réserver votre rendez-vous et valider votre code !
+        </p>
+        <a href="https://book.tuinailspa.ca" class="book-now-btn" id="btnBookNow">
+          Continuer vers la réservation →
+        </a>
+      </div>
+      <button type="button" class="next-guest-btn" id="btnNextGuest" style="display:none;" onclick="resetForNextGuest()">
+        ↺ Khách tiếp theo / Next Guest
+      </button>
       <div class="footer-link">
         <a href="https://www.tuinailspa.ca" id="backHomeLink">← Retour à l'accueil</a>
       </div>
@@ -253,6 +272,7 @@
   </div>
 
   <script>
+    const isInStore = new URLSearchParams(window.location.search).get('mode') === 'instore';
     let currentLang = 'fr';
     let lastChosenPrize = null;
 
@@ -272,8 +292,12 @@
       fr: {
         toggleBtn: 'EN',
         title: 'Boîte Cadeau Mystère',
-        subtitle: 'Étape 1 : Choisissez un sac mystère pour révéler votre cadeau.',
-        stepNotice: '📌 1. Ouvrez le cadeau ici d’abord • 2. Réservez ensuite.',
+        subtitle: isInStore
+          ? 'Choisissez un sac mystère pour révéler votre cadeau en boutique.'
+          : 'Étape 1 : Choisissez un sac mystère pour révéler votre cadeau.',
+        stepNotice: isInStore
+          ? '✨ Mode Boutique (iPad) : Touchez un sac pour ouvrir votre cadeau.'
+          : '📌 1. Ouvrez le cadeau ici d’abord • 2. Réservez ensuite.',
         promoPeriod: 'Valide : Déc 1 – Déc 31, 2026',
         bagText: 'OUVRIR',
         bagPrefix: 'SAC #',
@@ -285,7 +309,9 @@
         loading: 'Traitement de votre cadeau en cours... Veuillez patienter.',
         resBadge: '🎉 Félicitations !',
         resLabel: 'Votre Cadeau Gagné',
-        resSub: "Présentez ce code ou l'e-mail de confirmation lors de votre visite :",
+        resSub: isInStore
+          ? 'Montrez cet écran à votre technicienne pour réclamer votre cadeau :'
+          : "Présentez ce code ou l'e-mail de confirmation lors de votre visite :",
         resStep2: 'Étape 2 : Cliquez ci-dessous pour réserver votre rendez-vous et valider votre code !',
         btnBook: 'Continuer vers la réservation →',
         backHome: "← Retour à l'accueil"
@@ -293,8 +319,12 @@
       en: {
         toggleBtn: 'FR',
         title: 'Mystery Gift Box',
-        subtitle: 'Step 1: Choose a mystery bag below to reveal your holiday reward.',
-        stepNotice: '📌 1. Open your gift here first • 2. Book your appointment next.',
+        subtitle: isInStore
+          ? 'Choose a mystery bag to reveal your in-store gift.'
+          : 'Step 1: Choose a mystery bag below to reveal your holiday reward.',
+        stepNotice: isInStore
+          ? '✨ In-Store Mode (iPad): Tap a bag to reveal your gift.'
+          : '📌 1. Open your gift here first • 2. Book your appointment next.',
         promoPeriod: 'Valid: Dec 1 – Dec 31, 2026',
         bagText: 'OPEN',
         bagPrefix: 'BAG #',
@@ -306,7 +336,9 @@
         loading: 'Processing your reward... Please wait.',
         resBadge: '🎉 Congratulations!',
         resLabel: 'Your Unboxed Reward',
-        resSub: 'Present this code or confirmation email at your visit:',
+        resSub: isInStore
+          ? 'Show this screen to your nail technician to claim your gift:'
+          : 'Present this code or confirmation email at your visit:',
         resStep2: 'Step 2: Click below to book your appointment and validate your code!',
         btnBook: 'Continue to Book →',
         backHome: '← Back to Home'
@@ -337,6 +369,7 @@
       document.getElementById('lblCasl').textContent = t.lblCasl;
       document.getElementById('submitBtn').textContent = t.submit;
       document.getElementById('loadingText').innerHTML = t.loading;
+      document.getElementById('instoreLoadingText').innerHTML = t.loading;
 
       document.getElementById('resBadge').textContent = t.resBadge;
       document.getElementById('resLabel').textContent = t.resLabel;
@@ -359,8 +392,12 @@
     const formScreen = document.getElementById('form-screen');
     const resultScreen = document.getElementById('result-screen');
     const errorMsg = document.getElementById('errorMsg');
+    const instoreErrorMsg = document.getElementById('instoreErrorMsg');
     const loadingText = document.getElementById('loadingText');
+    const instoreLoadingText = document.getElementById('instoreLoadingText');
     const submitBtn = document.getElementById('submitBtn');
+    const onlineBookingBlock = document.getElementById('onlineBookingBlock');
+    const btnNextGuest = document.getElementById('btnNextGuest');
 
     function initBags() {
       const t = translations[currentLang];
@@ -379,11 +416,12 @@
       }
     }
 
-    function pickBag(btn) {
+    async function pickBag(btn) {
       const allBtns = document.querySelectorAll('.bag-btn');
       allBtns.forEach(b => b.disabled = true);
       btn.style.borderColor = '#f9e29c';
       btn.style.background = '#272012';
+      instoreErrorMsg.style.display = 'none';
 
       const totalWeight = prizes.reduce((sum, p) => sum + p.weight, 0);
       const randomVal = Math.random() * totalWeight;
@@ -402,10 +440,62 @@
       document.getElementById('selectedPrize').value = getPrizeLabel(chosen);
       document.getElementById('selectedCode').value = chosen.code;
 
+      if (isInStore) {
+        instoreLoadingText.style.display = 'block';
+        const payload = {
+          mode: 'instore',
+          name: 'In-Store Guest',
+          email: '',
+          phone: '',
+          lang: currentLang,
+          prize: getPrizeLabel(chosen),
+          code: chosen.code,
+          caslConsent: false,
+          timestamp: new Date().toLocaleString()
+        };
+
+        try {
+          const res = await fetch('/api/spin-reward', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.error || "Une erreur s'est produite. Veuillez réessayer.");
+          }
+
+          confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+          document.getElementById('wonPrizeName').textContent = data.prize || payload.prize;
+          document.getElementById('wonCodeTag').textContent = data.code || payload.code;
+
+          instoreLoadingText.style.display = 'none';
+          selectionScreen.style.display = 'none';
+          formScreen.style.display = 'none';
+          onlineBookingBlock.style.display = 'none';
+          btnNextGuest.style.display = 'block';
+          resultScreen.style.display = 'block';
+        } catch (err) {
+          instoreLoadingText.style.display = 'none';
+          instoreErrorMsg.textContent = err.message;
+          instoreErrorMsg.style.display = 'block';
+          allBtns.forEach(b => b.disabled = false);
+        }
+        return;
+      }
+
       setTimeout(() => {
         selectionScreen.style.display = 'none';
         formScreen.style.display = 'block';
       }, 500);
+    }
+
+    function resetForNextGuest() {
+      lastChosenPrize = null;
+      resultScreen.style.display = 'none';
+      formScreen.style.display = 'none';
+      selectionScreen.style.display = 'block';
+      initBags();
     }
 
     document.getElementById('rewardForm').onsubmit = async function(e) {
@@ -415,9 +505,11 @@
       loadingText.style.display = 'block';
 
       const payload = {
+        mode: 'online',
         name: document.getElementById('clientName').value.trim(),
         email: document.getElementById('clientEmail').value.trim(),
         phone: document.getElementById('clientPhone').value.trim(),
+        lang: currentLang,
         prize: document.getElementById('selectedPrize').value,
         code: document.getElementById('selectedCode').value,
         caslConsent: document.getElementById('caslConsent').checked,
@@ -443,6 +535,8 @@
         document.getElementById('wonCodeTag').textContent = data.code || payload.code;
 
         formScreen.style.display = 'none';
+        onlineBookingBlock.style.display = 'block';
+        btnNextGuest.style.display = 'none';
         resultScreen.style.display = 'block';
       } catch (err) {
         errorMsg.textContent = err.message;
@@ -455,7 +549,7 @@
       }
     };
 
-    initBags();
+    updateTexts();
   </script>
 </body>
 </html>
