@@ -127,6 +127,47 @@
     .bag-icon { font-size: 32px; }
     .bag-text { font-size: 10.5px; font-weight: 700; color: #ffffff; line-height: 1.2; }
 
+    .prizes-showcase {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      text-align: left;
+    }
+    .prizes-showcase-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #f7e08a;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .prizes-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .prizes-list { grid-template-columns: 1fr; }
+    }
+    .prize-item {
+      background: #1b1812;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #f3f4f6;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      line-height: 1.3;
+    }
+    .prize-dot {
+      color: #d4af37;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
     .form-container { display: none; margin-top: 15px; text-align: left; }
     .form-group { margin-bottom: 12px; }
     label { display: block; font-size: 12px; font-weight: 700; color: #f7e08a; margin-bottom: 4px; }
@@ -216,6 +257,11 @@
       <div class="bags-grid" id="bagsGrid"></div>
       <div class="loading" id="instoreLoadingText">Traitement de votre cadeau en cours... Veuillez patienter.</div>
       <div class="error-msg" id="instoreErrorMsg" style="margin-top: 12px;"></div>
+
+      <div class="prizes-showcase" id="prizesShowcase">
+        <div class="prizes-showcase-title" id="txtPrizesTitle">🎁 Prix à gagner / Prizes to Win</div>
+        <div class="prizes-list" id="prizesList"></div>
+      </div>
     </div>
 
     <div id="form-screen" class="form-container">
@@ -299,6 +345,7 @@
           ? '✨ Mode Boutique (iPad) : Touchez un sac pour ouvrir votre cadeau.'
           : '📌 1. Ouvrez le cadeau ici d’abord • 2. Réservez ensuite.',
         promoPeriod: 'Valide : Déc 1 – Déc 31, 2026',
+        prizesTitle: '🎁 Cadeaux possibles à gagner',
         bagText: 'OUVRIR',
         bagPrefix: 'SAC #',
         lblName: 'Nom complet *',
@@ -326,6 +373,7 @@
           ? '✨ In-Store Mode (iPad): Tap a bag to reveal your gift.'
           : '📌 1. Open your gift here first • 2. Book your appointment next.',
         promoPeriod: 'Valid: Dec 1 – Dec 31, 2026',
+        prizesTitle: '🎁 Possible Prizes to Win',
         bagText: 'OPEN',
         bagPrefix: 'BAG #',
         lblName: 'Full Name *',
@@ -350,6 +398,17 @@
       return currentLang === 'fr' ? (prize.nameFr || prize.nameEn) : (prize.nameEn || prize.nameFr);
     }
 
+    function renderPrizesList() {
+      const prizesListEl = document.getElementById('prizesList');
+      if (!prizesListEl) return;
+      prizesListEl.innerHTML = prizes.map((p) => `
+        <div class="prize-item">
+          <span class="prize-dot">✦</span>
+          <span>${getPrizeLabel(p)}</span>
+        </div>
+      `).join('');
+    }
+
     function toggleLanguage() {
       currentLang = currentLang === 'fr' ? 'en' : 'fr';
       updateTexts();
@@ -362,6 +421,7 @@
       document.getElementById('txtSubtitle').textContent = t.subtitle;
       document.getElementById('txtStepNotice').textContent = t.stepNotice;
       document.getElementById('txtPromoPeriod').textContent = t.promoPeriod;
+      document.getElementById('txtPrizesTitle').textContent = t.prizesTitle;
 
       document.getElementById('lblClientName').textContent = t.lblName;
       document.getElementById('lblClientEmail').textContent = t.lblEmail;
@@ -389,6 +449,7 @@
         document.getElementById('wonPrizeName').textContent = displayName;
       }
 
+      renderPrizesList();
       initBags();
     }
 
