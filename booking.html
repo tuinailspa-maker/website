@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cadeau Mystère & Réservation | Tui - La beauté des ongles</title>
+  <title>Cadeau Mystère | Tui - La beauté des ongles</title>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,24 +28,11 @@
       text-align: center;
       position: relative;
     }
-    .skip-top-btn {
-      position: absolute;
-      top: 18px;
-      right: 20px;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #d1d5db;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-    .skip-top-btn:hover {
-      border-color: var(--gold-primary, #d4af37);
-      color: #f7e08a;
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
     }
     .badge {
       display: inline-block;
@@ -58,18 +45,32 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       border: 1px solid #d4af37;
-      margin-bottom: 12px;
+    }
+    .lang-toggle {
+      background: #272012;
+      border: 1px solid #d4af37;
+      color: #f7e08a;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .lang-toggle:hover {
+      background: #d4af37;
+      color: #09090b;
     }
     h1 {
       font-family: Georgia, serif;
-      font-size: 24px;
+      font-size: 26px;
       background: linear-gradient(90deg, #f9e29c 0%, #d4af37 50%, #f5d77f 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 8px;
     }
     .subtitle {
-      font-size: 13.5px;
+      font-size: 14px;
       color: #d1d5db;
       margin-bottom: 10px;
       line-height: 1.5;
@@ -78,7 +79,7 @@
       background: rgba(212, 175, 55, 0.1);
       border: 1px solid rgba(212, 175, 55, 0.4);
       color: #f7e08a;
-      font-size: 12px;
+      font-size: 12.5px;
       padding: 8px 14px;
       border-radius: 10px;
       margin-bottom: 18px;
@@ -87,7 +88,7 @@
     }
     .promo-period {
       display: inline-block;
-      font-size: 11.5px;
+      font-size: 12px;
       color: #09090b;
       background: #d4af37;
       padding: 5px 14px;
@@ -125,7 +126,48 @@
     .bag-num { font-size: 11px; font-weight: 800; color: #d4af37; letter-spacing: 1px; }
     .bag-icon { font-size: 32px; }
     .bag-text { font-size: 10.5px; font-weight: 700; color: #ffffff; line-height: 1.2; }
-    
+
+    .prizes-showcase {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      text-align: left;
+    }
+    .prizes-showcase-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #f7e08a;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .prizes-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .prizes-list { grid-template-columns: 1fr; }
+    }
+    .prize-item {
+      background: #1b1812;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #f3f4f6;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      line-height: 1.3;
+    }
+    .prize-dot {
+      color: #d4af37;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
     .form-container { display: none; margin-top: 15px; text-align: left; }
     .form-group { margin-bottom: 12px; }
     label { display: block; font-size: 12px; font-weight: 700; color: #f7e08a; margin-bottom: 4px; }
@@ -143,7 +185,7 @@
     .submit-btn {
       width: 100%; background: linear-gradient(135deg, #f7e08a 0%, #d4af37 100%);
       color: #09090b; border: none; padding: 13px; border-radius: 12px;
-      font-size: 14px; font-weight: 800; cursor: pointer; text-transform: uppercase;
+      font-size: 14.5px; font-weight: 800; cursor: pointer; text-transform: uppercase;
       box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); transition: opacity 0.2s;
     }
     .submit-btn:hover { opacity: 0.9; }
@@ -177,6 +219,18 @@
       transform: translateY(-2px);
       opacity: 0.95;
     }
+    .next-guest-btn {
+      width: 100%;
+      background: #272012;
+      color: #f7e08a;
+      border: 1px solid #d4af37;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
     .error-msg { background: #7f1d1d; color: #fecaca; padding: 10px; border-radius: 8px; font-size: 12px; margin-bottom: 12px; display: none; }
     .loading { display: none; font-size: 13px; color: #f7e08a; margin-top: 10px; font-weight: 600; }
     .footer-link { margin-top: 16px; font-size: 12px; color: #9ca3af; }
@@ -185,121 +239,281 @@
 </head>
 <body>
   <div class="card">
-    <!-- Nút Bỏ qua / Skip chơi minigame -->
-    <a href="https://book.tuinailspa.ca" class="skip-top-btn">
-      Pass / Skip →
-    </a>
-
-    <div class="badge">✨ Tui La beauté des ongles</div>
-    <h1>Boîte Cadeau Mystère<br><span style="font-size: 18px; font-weight: normal; color: #d4c5a1;">Mystery Gift Unbox</span></h1>
-    <div class="subtitle">
-      Étape 1 : Choisissez un sac mystère pour révéler votre cadeau.<br>
-      <span style="font-size: 12.5px; color: #9ca3af;">Step 1: Choose a mystery bag to reveal your holiday reward.</span>
+    <div class="top-bar">
+      <div class="badge">✨ Tui La beauté des ongles</div>
+      <button class="lang-toggle" id="langToggleBtn" onclick="toggleLanguage()">EN</button>
     </div>
-    <div class="step-notice">
-      📌 Ouvrez le cadeau ici ou cliquez sur "Pass" en haut pour réserver directement.<br>
-      <em>Open your gift here or click "Skip" above to book directly.</em>
-    </div>
-    <div class="promo-period">Valide : Déc 2026 / Valid: Dec 2026</div>
 
-    <!-- Màn hình chọn túi mù -->
+    <h1 id="txtTitle">Boîte Cadeau Mystère</h1>
+    <div class="subtitle" id="txtSubtitle">
+      Étape 1 : Choisissez un sac mystère pour révéler votre cadeau.
+    </div>
+    <div class="step-notice" id="txtStepNotice">
+      📌 1. Ouvrez le cadeau ici d’abord • 2. Réservez ensuite.
+    </div>
+    <div class="promo-period" id="txtPromoPeriod">Valide : Déc 1 – Déc 31, 2026</div>
+
     <div id="selection-screen">
       <div class="bags-grid" id="bagsGrid"></div>
+      <div class="loading" id="instoreLoadingText">Traitement de votre cadeau en cours... Veuillez patienter.</div>
+      <div class="error-msg" id="instoreErrorMsg" style="margin-top: 12px;"></div>
+
+      <div class="prizes-showcase" id="prizesShowcase">
+        <div class="prizes-showcase-title" id="txtPrizesTitle">🎁 Cadeaux disponibles dans la boîte</div>
+        <div class="prizes-list" id="prizesList"></div>
+      </div>
     </div>
 
-    <!-- Màn hình nhập thông tin -->
     <div id="form-screen" class="form-container">
       <div class="error-msg" id="errorMsg"></div>
       <form id="rewardForm">
         <input type="hidden" id="selectedPrize" />
         <input type="hidden" id="selectedCode" />
         <div class="form-group">
-          <label>Nom complet / Full Name *</label>
+          <label id="lblClientName">Nom complet *</label>
           <input type="text" id="clientName" required placeholder="ex. Sarah Johnson" />
         </div>
         <div class="form-group">
-          <label>Courriel / Email Address *</label>
+          <label id="lblClientEmail">Courriel * (Pour recevoir votre bon)</label>
           <input type="email" id="clientEmail" required placeholder="sarah@example.com" />
         </div>
         <div class="form-group">
-          <label>Téléphone / Phone Number *</label>
+          <label id="lblClientPhone">Téléphone *</label>
           <input type="tel" id="clientPhone" required placeholder="514-000-0000" />
         </div>
         <div class="checkbox-group">
           <input type="checkbox" id="caslConsent" required />
-          <label for="caslConsent" style="display:inline; font-weight:normal; font-size:11px; color:#cbd5e1;">
-            J'accepte de recevoir des courriels promotionnels de Tui Nail Spa (LCAP/CASL).
+          <label for="caslConsent" id="lblCasl" style="display:inline; font-weight:normal; font-size:11.5px; color:#cbd5e1;">
+            J'accepte de recevoir des courriels promotionnels et des bons cadeaux de Tui Nail Spa (Conforme LCAP/CASL). Vous pouvez vous désabonner à tout moment.
           </label>
         </div>
-        <button type="submit" class="submit-btn" id="submitBtn">Réclamer & Continuer / Claim & Continue</button>
-        <div class="loading" id="loadingText">Traitement en cours... / Processing...</div>
+        <button type="submit" class="submit-btn" id="submitBtn">Réclamer mon cadeau & Continuer</button>
+        <div class="loading" id="loadingText">Traitement de votre cadeau en cours... Veuillez patienter.</div>
       </form>
     </div>
 
-    <!-- Màn hình kết quả trúng thưởng -->
     <div id="result-screen" class="result-box">
-      <div class="badge">🎉 Félicitations / Congratulations!</div>
+      <div class="badge" id="resBadge">🎉 Félicitations !</div>
       <div class="result-prize">
-        <p style="font-size:11.5px; text-transform:uppercase; color:#d4af37; font-weight:bold;">Votre Cadeau / Your Reward</p>
+        <p style="font-size:12px; text-transform:uppercase; color:#d4af37; font-weight:bold;" id="resLabel">Votre Cadeau Gagné</p>
         <h3 id="wonPrizeName"></h3>
-        <p style="font-size:11.5px; color:#d1d5db;">Présentez ce code lors de votre visite : / Present this code:</p>
+        <p style="font-size:12px; color:#d1d5db;" id="resSub">Présentez ce code ou l'e-mail de confirmation lors de votre visite :</p>
         <div class="code-tag" id="wonCodeTag"></div>
       </div>
-      <a href="https://book.tuinailspa.ca" class="book-now-btn">
-        Continuer vers la réservation / Continue to Book →
-      </a>
-      <div class="footer-link">
-        <a href="https://www.tuinailspa.ca">← Retour à l'accueil / Back to Home</a>
+      <div id="onlineBookingBlock">
+        <p style="font-size:13px; color:#f7e08a; font-weight:600; line-height:1.5; margin-bottom: 12px;" id="resStep2">
+          Étape 2 : Cliquez ci-dessous pour réserver votre rendez-vous et valider votre code !
+        </p>
+        <a href="https://book.tuinailspa.ca" class="book-now-btn" id="btnBookNow">
+          Continuer vers la réservation →
+        </a>
+      </div>
+      <button type="button" class="next-guest-btn" id="btnNextGuest" style="display:none;" onclick="resetForNextGuest()">
+        ↺ Khách tiếp theo / Next Guest
+      </button>
+      <div class="footer-link" id="footerLink">
+        <a href="https://www.tuinailspa.ca" id="backHomeLink">← Retour à l'accueil</a>
       </div>
     </div>
   </div>
 
   <script>
+    const isInStore = new URLSearchParams(window.location.search).get('mode') === 'instore';
+    let currentLang = 'fr';
+    let lastChosenPrize = null;
+    let outOfStockCodes = new Set();
+
     const prizes = [
-      { name: "Sweet Candy Treat", code: "TUI-CANDY", weight: 40 },
-      { name: "2-Finger Nail Art", code: "TUI-ART2", weight: 15 },
-      { name: "Paraffin Hand Wax", code: "TUI-WAX", weight: 10 },
-      { name: "Gel Polish Removal", code: "TUI-GEL", weight: 10 },
-      { name: "Fragrance Hand Cream", code: "TUI-HANDCREAM", weight: 10 },
-      { name: "$5 Off Your Service", code: "TUI-5OFF", weight: 5 },
-      { name: "Surprise Holiday Treat", code: "TUI-BONUS", weight: 10 }
+      { nameEn: "Cuticle Oil Pen", nameFr: "Stylo huile à cuticules", code: "TUI-CUTICLE-PEN", weight: 49 },
+      { nameEn: "Fragrance Hand Cream", nameFr: "Crème parfumée pour les mains", code: "TUI-HAND-CREAM", weight: 39 },
+      { nameEn: "Collagen", nameFr: "Collagène", code: "TUI-COLLAGEN", weight: 20 },
+      { nameEn: "Sweet Treat Pack", nameFr: "Sachet de bonbons", code: "TUI-CANDY-PACK", weight: 13 },
+      { nameEn: "2-Finger Nail Art", nameFr: "Nail art 2 ongles", code: "TUI-2FINGER-ART", weight: 10 },
+      { nameEn: "$5 Off Your Service", nameFr: "5 $ de rabais sur votre service", code: "TUI-5OFF-SERVICE", weight: 5 },
+      { nameEn: "Surprise Holiday Treat #1", nameFr: "Gâterie surprise des Fêtes #1", code: "TUI-HOLIDAY-TREAT-1", weight: 2 },
+      { nameEn: "Surprise Holiday Treat #2", nameFr: "Gâterie surprise des Fêtes #2", code: "TUI-HOLIDAY-TREAT-2", weight: 2 },
+      { nameEn: "Surprise Holiday Treat #3", nameFr: "Gâterie surprise des Fêtes #3", code: "TUI-HOLIDAY-TREAT-3", weight: 2 }
     ];
+
+    const translations = {
+      fr: {
+        toggleBtn: 'EN',
+        title: 'Boîte Cadeau Mystère',
+        subtitle: isInStore
+          ? 'Choisissez un sac mystère pour révéler votre cadeau en boutique.'
+          : 'Étape 1 : Choisissez un sac mystère pour révéler votre cadeau.',
+        stepNotice: isInStore
+          ? '✨ Mode Boutique (iPad) : Touchez un sac pour ouvrir votre cadeau.'
+          : '📌 1. Ouvrez le cadeau ici d’abord • 2. Réservez ensuite.',
+        promoPeriod: 'Valide : Déc 1 – Déc 31, 2026',
+        prizesTitle: '🎁 Cadeaux disponibles dans la boîte',
+        bagText: 'OUVRIR',
+        bagPrefix: 'SAC #',
+        lblName: 'Nom complet *',
+        lblEmail: 'Courriel * (Pour recevoir votre bon)',
+        lblPhone: 'Téléphone *',
+        lblCasl: "J'accepte de recevoir des courriels promotionnels et des bons cadeaux de Tui Nail Spa (Conforme LCAP/CASL). Vous pouvez vous désabonner à tout moment.",
+        submit: 'Réclamer mon cadeau & Continuer',
+        loading: 'Traitement de votre cadeau en cours... Veuillez patienter.',
+        resBadge: '🎉 Félicitations !',
+        resLabel: 'Votre Cadeau Gagné',
+        resSub: isInStore
+          ? 'Montrez cet écran à votre technicienne pour réclamer votre cadeau :'
+          : "Présentez ce code ou l'e-mail de confirmation lors de votre visite :",
+        resStep2: 'Étape 2 : Cliquez ci-dessous pour réserver votre rendez-vous et valider votre code !',
+        btnBook: 'Continuer vers la réservation →',
+        backHome: "← Retour à l'accueil"
+      },
+      en: {
+        toggleBtn: 'FR',
+        title: 'Mystery Gift Box',
+        subtitle: isInStore
+          ? 'Choose a mystery bag to reveal your in-store gift.'
+          : 'Step 1: Choose a mystery bag below to reveal your holiday reward.',
+        stepNotice: isInStore
+          ? '✨ In-Store Mode (iPad): Tap a bag to reveal your gift.'
+          : '📌 1. Open your gift here first • 2. Book your appointment next.',
+        promoPeriod: 'Valid: Dec 1 – Dec 31, 2026',
+        prizesTitle: '🎁 Available Gifts in the Box',
+        bagText: 'OPEN',
+        bagPrefix: 'BAG #',
+        lblName: 'Full Name *',
+        lblEmail: 'Email Address * (To receive voucher)',
+        lblPhone: 'Phone Number *',
+        lblCasl: 'I agree to receive promotional emails and gift vouchers from Tui Nail Spa (CASL compliant). You can unsubscribe at any time.',
+        submit: 'Claim Gift & Continue',
+        loading: 'Processing your reward... Please wait.',
+        resBadge: '🎉 Congratulations!',
+        resLabel: 'Your Unboxed Reward',
+        resSub: isInStore
+          ? 'Show this screen to your nail technician to claim your gift:'
+          : 'Present this code or confirmation email at your visit:',
+        resStep2: 'Step 2: Click below to book your appointment and validate your code!',
+        btnBook: 'Continue to Book →',
+        backHome: '← Back to Home'
+      }
+    };
+
+    function getAvailablePrizes() {
+      return prizes.filter((p) => !outOfStockCodes.has(p.code));
+    }
+
+    function getPrizeLabel(prize) {
+      if (!prize) return '';
+      return currentLang === 'fr' ? (prize.nameFr || prize.nameEn) : (prize.nameEn || prize.nameFr);
+    }
+
+    function renderPrizesList() {
+      const prizesListEl = document.getElementById('prizesList');
+      if (!prizesListEl) return;
+      const available = getAvailablePrizes();
+      prizesListEl.innerHTML = available.map((p) => `
+        <div class="prize-item">
+          <span class="prize-dot">✦</span>
+          <span>${getPrizeLabel(p)}</span>
+        </div>
+      `).join('');
+    }
+
+    async function syncInventoryFromServer() {
+      try {
+        const res = await fetch('/api/spin-reward?action=inventory');
+        const data = await res.json();
+        if (data && Array.isArray(data.outOfStockCodes)) {
+          outOfStockCodes = new Set(data.outOfStockCodes);
+          renderPrizesList();
+        }
+      } catch (_) {}
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'fr' ? 'en' : 'fr';
+      updateTexts();
+    }
+
+    function updateTexts() {
+      const t = translations[currentLang];
+      document.getElementById('langToggleBtn').textContent = t.toggleBtn;
+      document.getElementById('txtTitle').textContent = t.title;
+      document.getElementById('txtSubtitle').textContent = t.subtitle;
+      document.getElementById('txtStepNotice').textContent = t.stepNotice;
+      document.getElementById('txtPromoPeriod').textContent = t.promoPeriod;
+      document.getElementById('txtPrizesTitle').textContent = t.prizesTitle;
+
+      document.getElementById('lblClientName').textContent = t.lblName;
+      document.getElementById('lblClientEmail').textContent = t.lblEmail;
+      document.getElementById('lblClientPhone').textContent = t.lblPhone;
+      document.getElementById('lblCasl').textContent = t.lblCasl;
+      document.getElementById('submitBtn').textContent = t.submit;
+      document.getElementById('loadingText').innerHTML = t.loading;
+      document.getElementById('instoreLoadingText').innerHTML = t.loading;
+
+      document.getElementById('resBadge').textContent = t.resBadge;
+      document.getElementById('resLabel').textContent = t.resLabel;
+      document.getElementById('resSub').textContent = t.resSub;
+      document.getElementById('resStep2').textContent = t.resStep2;
+      document.getElementById('btnBookNow').textContent = t.btnBook;
+      document.getElementById('backHomeLink').textContent = t.backHome;
+
+      const footerLink = document.getElementById('footerLink');
+      if (footerLink) {
+        footerLink.style.display = isInStore ? 'none' : 'block';
+      }
+
+      if (lastChosenPrize) {
+        const displayName = getPrizeLabel(lastChosenPrize);
+        document.getElementById('selectedPrize').value = displayName;
+        document.getElementById('wonPrizeName').textContent = displayName;
+      }
+
+      renderPrizesList();
+      initBags();
+    }
 
     const bagsGrid = document.getElementById('bagsGrid');
     const selectionScreen = document.getElementById('selection-screen');
     const formScreen = document.getElementById('form-screen');
     const resultScreen = document.getElementById('result-screen');
     const errorMsg = document.getElementById('errorMsg');
+    const instoreErrorMsg = document.getElementById('instoreErrorMsg');
     const loadingText = document.getElementById('loadingText');
+    const instoreLoadingText = document.getElementById('instoreLoadingText');
     const submitBtn = document.getElementById('submitBtn');
+    const onlineBookingBlock = document.getElementById('onlineBookingBlock');
+    const btnNextGuest = document.getElementById('btnNextGuest');
 
     function initBags() {
+      const t = translations[currentLang];
       bagsGrid.innerHTML = '';
       for (let i = 1; i <= 10; i++) {
         const btn = document.createElement('button');
         btn.className = 'bag-btn';
+        const numStr = i < 10 ? '0' + i : i;
         btn.innerHTML = `
-          <span class="bag-num">SAC #${i < 10 ? '0' + i : i}</span>
+          <span class="bag-num">${t.bagPrefix}${numStr}</span>
           <span class="bag-icon">🎁</span>
-          <span class="bag-text">OUVRIR<br>OPEN</span>
+          <span class="bag-text">${t.bagText}</span>
         `;
         btn.onclick = () => pickBag(btn);
         bagsGrid.appendChild(btn);
       }
     }
 
-    function pickBag(btn) {
+    async function pickBag(btn) {
       const allBtns = document.querySelectorAll('.bag-btn');
       allBtns.forEach(b => b.disabled = true);
       btn.style.borderColor = '#f9e29c';
       btn.style.background = '#272012';
+      instoreErrorMsg.style.display = 'none';
 
-      let totalWeight = prizes.reduce((sum, p) => sum + p.weight, 0);
-      let randomVal = Math.random() * totalWeight;
+      const available = getAvailablePrizes();
+      const pool = available.length > 0 ? available : prizes;
+      const totalWeight = pool.reduce((sum, p) => sum + p.weight, 0);
+      const randomVal = Math.random() * totalWeight;
       let cumulative = 0;
-      let chosen = prizes[0];
+      let chosen = pool[0];
 
-      for (let p of prizes) {
+      for (const p of pool) {
         cumulative += p.weight;
         if (randomVal <= cumulative) {
           chosen = p;
@@ -307,13 +521,77 @@
         }
       }
 
-      document.getElementById('selectedPrize').value = chosen.name;
+      lastChosenPrize = chosen;
+      document.getElementById('selectedPrize').value = getPrizeLabel(chosen);
       document.getElementById('selectedCode').value = chosen.code;
+
+      if (isInStore) {
+        instoreLoadingText.style.display = 'block';
+        const payload = {
+          mode: 'instore',
+          name: 'In-Store Guest',
+          email: '',
+          phone: '',
+          lang: currentLang,
+          prize: getPrizeLabel(chosen),
+          code: chosen.code,
+          caslConsent: false,
+          timestamp: new Date().toLocaleString()
+        };
+
+        try {
+          const res = await fetch('/api/spin-reward', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.error || "Une erreur s'est produite. Veuillez réessayer.");
+          }
+
+          if (Array.isArray(data.outOfStockCodes)) {
+            outOfStockCodes = new Set(data.outOfStockCodes);
+            renderPrizesList();
+          }
+
+          const matchedServerPrize = prizes.find((p) => p.code === data.code);
+          if (matchedServerPrize) {
+            lastChosenPrize = matchedServerPrize;
+          }
+
+          confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+          document.getElementById('wonPrizeName').textContent = data.prize || payload.prize;
+          document.getElementById('wonCodeTag').textContent = data.code || payload.code;
+
+          instoreLoadingText.style.display = 'none';
+          selectionScreen.style.display = 'none';
+          formScreen.style.display = 'none';
+          onlineBookingBlock.style.display = 'none';
+          btnNextGuest.style.display = 'block';
+          resultScreen.style.display = 'block';
+        } catch (err) {
+          instoreLoadingText.style.display = 'none';
+          instoreErrorMsg.textContent = err.message;
+          instoreErrorMsg.style.display = 'block';
+          allBtns.forEach(b => b.disabled = false);
+        }
+        return;
+      }
 
       setTimeout(() => {
         selectionScreen.style.display = 'none';
         formScreen.style.display = 'block';
       }, 500);
+    }
+
+    async function resetForNextGuest() {
+      lastChosenPrize = null;
+      resultScreen.style.display = 'none';
+      formScreen.style.display = 'none';
+      selectionScreen.style.display = 'block';
+      initBags();
+      await syncInventoryFromServer();
     }
 
     document.getElementById('rewardForm').onsubmit = async function(e) {
@@ -323,9 +601,11 @@
       loadingText.style.display = 'block';
 
       const payload = {
+        mode: 'online',
         name: document.getElementById('clientName').value.trim(),
         email: document.getElementById('clientEmail').value.trim(),
         phone: document.getElementById('clientPhone').value.trim(),
+        lang: currentLang,
         prize: document.getElementById('selectedPrize').value,
         code: document.getElementById('selectedCode').value,
         caslConsent: document.getElementById('caslConsent').checked,
@@ -340,25 +620,43 @@
         });
 
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Erreur de traitement.");
+
+        if (!res.ok) {
+          throw new Error(data.error || "Une erreur s'est produite. Veuillez réessayer.");
+        }
+
+        if (Array.isArray(data.outOfStockCodes)) {
+          outOfStockCodes = new Set(data.outOfStockCodes);
+          renderPrizesList();
+        }
+
+        const matchedServerPrize = prizes.find((p) => p.code === data.code);
+        if (matchedServerPrize) {
+          lastChosenPrize = matchedServerPrize;
+        }
 
         confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
-        document.getElementById('wonPrizeName').textContent = payload.prize;
-        document.getElementById('wonCodeTag').textContent = payload.code;
+
+        document.getElementById('wonPrizeName').textContent = data.prize || payload.prize;
+        document.getElementById('wonCodeTag').textContent = data.code || payload.code;
 
         formScreen.style.display = 'none';
+        onlineBookingBlock.style.display = 'block';
+        btnNextGuest.style.display = 'none';
         resultScreen.style.display = 'block';
       } catch (err) {
         errorMsg.textContent = err.message;
         errorMsg.style.display = 'block';
         submitBtn.disabled = false;
         loadingText.style.display = 'none';
+
         const allBtns = document.querySelectorAll('.bag-btn');
         allBtns.forEach(b => b.disabled = false);
       }
     };
 
-    initBags();
+    updateTexts();
+    syncInventoryFromServer();
   </script>
 </body>
 </html>
