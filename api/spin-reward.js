@@ -1,13 +1,13 @@
 const PRIZES = [
-  { nameEn: 'Cuticle Oil Pen', nameFr: 'Stylo huile à cuticules', code: 'TUI-CUTICLE-PEN', weight: 40 },
-  { nameEn: '2-Finger Nail Art', nameFr: 'Nail art 2 ongles', code: 'TUI-2FINGER-ART', weight: 15 },
-  { nameEn: 'Collagen', nameFr: 'Collagène', code: 'TUI-COLLAGEN', weight: 10 },
-  { nameEn: 'Gel Polish Removal', nameFr: 'Retrait vernis gel', code: 'TUI-GEL-REMOVAL', weight: 10 },
-  { nameEn: 'Fragrance Hand Cream', nameFr: 'Crème parfumée pour les mains', code: 'TUI-HAND-CREAM', weight: 15 },
-  { nameEn: '$5 Off Your Service', nameFr: '5 $ de rabais sur votre service', code: 'TUI-5OFF-SERVICE', weight: 5 },
-  { nameEn: 'Surprise Holiday Treat #1', nameFr: 'Gâterie surprise des Fêtes #1', code: 'TUI-HOLIDAY-TREAT-1', weight: 2 },
-  { nameEn: 'Surprise Holiday Treat #2', nameFr: 'Gâterie surprise des Fêtes #2', code: 'TUI-HOLIDAY-TREAT-2', weight: 2 },
-  { nameEn: 'Surprise Holiday Treat #3', nameFr: 'Gâterie surprise des Fêtes #3', code: 'TUI-HOLIDAY-TREAT-3', weight: 1 },
+  { nameEn: 'Cuticle Oil Pen', nameFr: 'Stylo huile à cuticules', code: 'TUI-CUTICLE-PEN', limit: 49, weight: 49 },
+  { nameEn: 'Fragrance Hand Cream', nameFr: 'Crème parfumée pour les mains', code: 'TUI-HAND-CREAM', limit: 39, weight: 39 },
+  { nameEn: 'Collagen', nameFr: 'Collagène', code: 'TUI-COLLAGEN', limit: 20, weight: 20 },
+  { nameEn: 'Sweet Treat Pack', nameFr: 'Sachet de bonbons', code: 'TUI-CANDY-PACK', limit: 13, weight: 13 },
+  { nameEn: '2-Finger Nail Art', nameFr: 'Nail art 2 ongles', code: 'TUI-2FINGER-ART', limit: 10, weight: 10 },
+  { nameEn: '$5 Off Your Service', nameFr: '5 $ de rabais sur votre service', code: 'TUI-5OFF-SERVICE', limit: 5, weight: 5 },
+  { nameEn: 'Surprise Holiday Treat #1', nameFr: 'Gâterie surprise des Fêtes #1', code: 'TUI-HOLIDAY-TREAT-1', limit: 2, weight: 2 },
+  { nameEn: 'Surprise Holiday Treat #2', nameFr: 'Gâterie surprise des Fêtes #2', code: 'TUI-HOLIDAY-TREAT-2', limit: 2, weight: 2 },
+  { nameEn: 'Surprise Holiday Treat #3', nameFr: 'Gâterie surprise des Fêtes #3', code: 'TUI-HOLIDAY-TREAT-3', limit: 2, weight: 2 },
 ];
 
 function escapeHtml(str = '') {
@@ -19,14 +19,50 @@ function escapeHtml(str = '') {
     .replace(/'/g, '&#39;');
 }
 
-function drawPrize(lang = 'fr') {
-  const totalWeight = PRIZES.reduce((sum, p) => sum + p.weight, 0);
+async function fetchInventory(webhookUrl) {
+  const defaultRemaining = {};
+  PRIZES.forEach((p) => {
+    defaultRemaining[p.code] = p.limit;
+  });
+
+  if (!webhookUrl) {
+    return { remaining: defaultRemaining, outOfStockCodes: [] };
+  }
+
+  try {
+    const res = await fetch(`${webhookUrl}?action=inventory`, { method: 'GET', redirect: 'follow' });
+    const data = await res.json().catch(() => null);
+    if (data && data.remaining) {
+      return {
+        remaining: data.remaining,
+        outOfStockCodes: Array.isArray(data.outOfStockCodes) ? data.outOfStockCodes : [],
+      };
+    }
+  } catch (_) {
+    // Fallback nếu Apps Script chưa bật action=inventory
+  }
+
+  return { remaining: defaultRemaining, outOfStockCodes: [] };
+}
+
+function drawAvailablePrize(lang = 'fr', remainingMap = {}) {
+  const available = PRIZES.map((p) => {
+    const left = typeof remainingMap[p.code] === 'number' ? remainingMap[p.code] : p.limit;
+    const dynamicWeight = Math.max(0, left);
+    return { ...p, left, dynamicWeight };
+  }).filter((p) => p.left > 0 && p.dynamicWeight > 0);
+
+  if (available.length === 0) {
+    return null;
+  }
+
+  const totalWeight = available.reduce((sum, p) => sum + p.dynamicWeight, 0);
   const rand = Math.random() * totalWeight;
   let cumulative = 0;
-  let chosen = PRIZES[0];
+  let chosen = available[0];
 
-  for (const p of PRIZES) {
-    cumulative += p.weight;
+  for (const p of available) {
+    cumulative += p.dynamicWeight;
     if (rand <= cumulative) {
       chosen = p;
       break;
@@ -53,6 +89,15 @@ module.exports = async (req, res) => {
 
   if (req.method === 'GET') {
     const { action, email = '', phone = '', name = '', prize = '', code = '', confirm = '', mode = 'online' } = req.query || {};
+
+    if (action === 'inventory') {
+      const inv = await fetchInventory(webhookUrl);
+      return res.status(200).json({
+        success: true,
+        remaining: inv.remaining,
+        outOfStockCodes: inv.outOfStockCodes,
+      });
+    }
 
     if (action !== 'redeem') {
       return res.status(200).send('Tui Nail Spa Reward API is running.');
@@ -150,7 +195,19 @@ module.exports = async (req, res) => {
       return res.status(400).json({ error: 'Please fill in all required fields.' });
     }
 
-    const { prize, code } = drawPrize(lang);
+    const inv = await fetchInventory(webhookUrl);
+    const drawn = drawAvailablePrize(lang, inv.remaining);
+
+    if (!drawn) {
+      return res.status(410).json({
+        error: lang === 'en'
+          ? 'All holiday gifts are currently out of stock.'
+          : 'Tous les cadeaux des Fêtes sont présentement épuisés.',
+        outOfStockCodes: inv.outOfStockCodes,
+      });
+    }
+
+    const { prize, code } = drawn;
 
     if (webhookUrl) {
       const sheetRes = await fetch(webhookUrl, {
@@ -169,13 +226,11 @@ module.exports = async (req, res) => {
         }),
       });
 
-      if (!isInStore) {
-        const sheetData = await sheetRes.json().catch(() => ({}));
-        if (sheetData.status === 'duplicate') {
-          return res.status(409).json({
-            error: sheetData.error || 'This email or phone number has already claimed a gift.',
-          });
-        }
+      const sheetData = await sheetRes.json().catch(() => ({}));
+      if (!isInStore && sheetData.status === 'duplicate') {
+        return res.status(409).json({
+          error: sheetData.error || 'This email or phone number has already claimed a gift.',
+        });
       }
     }
 
@@ -243,12 +298,19 @@ module.exports = async (req, res) => {
       }
     }
 
+    const updatedRemaining = { ...inv.remaining };
+    if (typeof updatedRemaining[code] === 'number') {
+      updatedRemaining[code] = Math.max(0, updatedRemaining[code] - 1);
+    }
+    const updatedOutOfStock = Object.keys(updatedRemaining).filter((c) => updatedRemaining[c] <= 0);
+
     return res.status(200).json({
       success: true,
       mode: isInStore ? 'instore' : 'online',
       prize,
       code,
       staffRedeemUrl,
+      outOfStockCodes: updatedOutOfStock,
     });
   } catch (error) {
     return res.status(500).json({ error: error.message || 'Server error' });
