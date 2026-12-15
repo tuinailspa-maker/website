@@ -33,6 +33,12 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
+      gap: 8px;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
     .badge {
       display: inline-block;
@@ -45,6 +51,21 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       border: 1px solid #d4af37;
+    }
+    .skip-btn {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.75);
+      color: #f7e08a;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .skip-btn:hover {
+      background: #d4af37;
+      color: #09090b;
     }
     .lang-toggle {
       background: #272012;
@@ -241,7 +262,10 @@
   <div class="card">
     <div class="top-bar">
       <div class="badge">✨ Tui La beauté des ongles</div>
-      <button class="lang-toggle" id="langToggleBtn" onclick="toggleLanguage()">EN</button>
+      <div class="top-actions">
+        <button class="skip-btn" id="skipBtn" onclick="skipToBooking()">Passer / Skip →</button>
+        <button class="lang-toggle" id="langToggleBtn" onclick="toggleLanguage()">EN</button>
+      </div>
     </div>
 
     <h1 id="txtTitle">Boîte Cadeau Mystère</h1>
@@ -338,6 +362,7 @@
     const translations = {
       fr: {
         toggleBtn: 'EN',
+        skipBtn: 'Passer / Skip →',
         title: 'Boîte Cadeau Mystère',
         subtitle: isInStore
           ? 'Choisissez un sac mystère pour révéler votre cadeau en boutique.'
@@ -366,6 +391,7 @@
       },
       en: {
         toggleBtn: 'FR',
+        skipBtn: 'Skip / Pass →',
         title: 'Mystery Gift Box',
         subtitle: isInStore
           ? 'Choose a mystery bag to reveal your in-store gift.'
@@ -393,6 +419,10 @@
         backHome: '← Back to Home'
       }
     };
+
+    function skipToBooking() {
+      window.location.href = 'https://book.tuinailspa.ca';
+    }
 
     function getAvailablePrizes() {
       return prizes.filter((p) => !outOfStockCodes.has(p.code));
@@ -434,6 +464,7 @@
     function updateTexts() {
       const t = translations[currentLang];
       document.getElementById('langToggleBtn').textContent = t.toggleBtn;
+      document.getElementById('skipBtn').textContent = t.skipBtn;
       document.getElementById('txtTitle').textContent = t.title;
       document.getElementById('txtSubtitle').textContent = t.subtitle;
       document.getElementById('txtStepNotice').textContent = t.stepNotice;
@@ -445,8 +476,8 @@
       document.getElementById('lblClientPhone').textContent = t.lblPhone;
       document.getElementById('lblCasl').textContent = t.lblCasl;
       document.getElementById('submitBtn').textContent = t.submit;
-      document.getElementById('loadingText').innerHTML = t.loading;
-      document.getElementById('instoreLoadingText').innerHTML = t.loading;
+      document.getElementById('loadingText').textContent = t.loading;
+      document.getElementById('instoreLoadingText').textContent = t.loading;
 
       document.getElementById('resBadge').textContent = t.resBadge;
       document.getElementById('resLabel').textContent = t.resLabel;
