@@ -32,10 +32,16 @@ async function fetchInventory(webhookUrl) {
   try {
     const res = await fetch(`${webhookUrl}?action=inventory`, { method: 'GET', redirect: 'follow' });
     const data = await res.json().catch(() => null);
-    if (data && data.remaining) {
+    if (data && (data.remaining || Array.isArray(data.outOfStockCodes))) {
+      const mergedRemaining = { ...defaultRemaining, ...(data.remaining || {}) };
+      const outOfStockList = Array.isArray(data.outOfStockCodes) ? data.outOfStockCodes : [];
+      outOfStockList.forEach((code) => {
+        mergedRemaining[code] = 0;
+      });
+      const derivedOutOfStock = Object.keys(mergedRemaining).filter((c) => mergedRemaining[c] <= 0);
       return {
-        remaining: data.remaining,
-        outOfStockCodes: Array.isArray(data.outOfStockCodes) ? data.outOfStockCodes : [],
+        remaining: mergedRemaining,
+        outOfStockCodes: Array.from(new Set([...outOfStockList, ...derivedOutOfStock])),
       };
     }
   } catch (_) {
